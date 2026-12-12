@@ -15,3 +15,11 @@ sudo python3 install.py --port cam1
 При замене камеры на занятом порту установщик запрашивает подтверждение. Опция `--replace` позволяет подтвердить замену заранее. После применения конфигурации и обычной перезагрузки выполните `python3 capture.py --port cam1`.
 
 [Подключение, установка и диагностика на Radxa Dragon Q6A](docs/guides/sbc/radxa_dragon_q6a.md)
+
+## Qualification issues
+
+- Alternate ports · [#4](https://github.com/pOmelchenko/camera_imx296/issues/4)
+- External trigger · [#5](https://github.com/pOmelchenko/camera_imx296/issues/5)
+
+Check the linked issues for scope, prerequisites and current decisions.
+Only the documented test configuration carries a hardware result.
