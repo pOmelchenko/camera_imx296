@@ -19,6 +19,28 @@ def document(filename):
 
 
 class CameraAssemblyTests(unittest.TestCase):
+    def test_solder_mask_openings_survive_assembly_export(self):
+        def opening_counts(step):
+            # Each KiCad mask is a single open shell. Its face has one
+            # outer boundary and one inner boundary per opening.
+            faces = re.findall(rb"OPEN_SHELL\s*\('[^']*',\s*\((#\d+)\)\)", step)
+            self.assertEqual(len(faces), 2, "Expected front and back solder masks")
+            counts = []
+            for face in faces:
+                match = re.search(face + rb"\s*=\s*ADVANCED_FACE\s*\('[^']*',\s*\(([^)]+)\)", step)
+                self.assertIsNotNone(match)
+                counts.append(match[1].count(b"#") - 1)
+            self.assertGreater(min(counts), 0)
+            return sorted(counts)
+
+        board = (STEP / "pcb.step").read_bytes()
+        self.assertEqual(board.count(b"PRODUCT('IMX296_soldermask'"), 2)
+        expected = opening_counts(board)
+        for mount in ("M12", "CS"):
+            with self.subTest(mount=mount):
+                assembly = (STEP / f"IMX296_{mount}.step").read_bytes()
+                self.assertEqual(opening_counts(assembly), expected)
+
     def test_pcb_snapshot_matches_kicad_export(self):
         digest = document("PCB.FCStd").find(
             "./ObjectData/Object[@name='PCB']/Properties/Property[@name='SourceSHA256']/String"
