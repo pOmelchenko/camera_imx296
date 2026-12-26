@@ -16,6 +16,8 @@ sudo python3 install.py --port cam1
 
 [Подключение, установка и диагностика на Radxa Dragon Q6A](docs/guides/sbc/radxa_dragon_q6a.md)
 
+[InnoMaker & Sony · PDF, STEP, SHA-256](docs/vendor/README.md)
+
 ## Qualification issues
 
 - Alternate ports · [#4](https://github.com/pOmelchenko/camera_imx296/issues/4)

@@ -1,0 +1,10 @@
+*.pdf binary
+*.doc binary
+*.zip binary
+*.step binary
+*.jpg binary
+*.png binary
+*.html -text -diff
+github/**/*.md -text -whitespace
+archive/*.md -text -whitespace
+sources.json -text
