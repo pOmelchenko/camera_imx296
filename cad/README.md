@@ -41,6 +41,17 @@ The KiCad grid origin is the centre of the board. The FreeCAD board link
 adds 0.04 mm in Z to place the rear pads at zero. Both seats start at
 Z = 1.59 mm, the front pad plane of the exported stack.
 
+The [front photo](../docs/vendor/images/module-front.jpg) and
+[manual, pages 10–11](../docs/vendor/innomaker-manual-v2.0.2.pdf#page=10)
+show a green solder mask and white silkscreen. KiCad approximates the mask
+with `#176846`. The manual gives no colour code. Openings in the mask expose
+the pads and holes.
+
+The KiCad reconstruction includes `IMX296-MIPI` on the front and component
+outlines, connector labels and polarity marks on the back. The board and
+both assembly STEP files store the mask and silkscreen as open surfaces.
+Enable surface import and face colours to see them.
+
 For M12, adjust the lens link's **Placement → Position → z** to match
 the measured focus setting. Its initial 8.38 mm is an estimate based on
 the 5.59 mm rear spacing in the [manual](../docs/vendor/innomaker-manual-v2.0.2.pdf)
@@ -96,21 +107,27 @@ It cannot supply a production BOM or fabrication data.
    ```sh
    kicad-cli sch erc --exit-code-violations -o /tmp/imx296-erc.txt kicad/IMX296.kicad_sch
    kicad-cli pcb drc --schematic-parity --exit-code-violations -o /tmp/imx296-drc.txt kicad/IMX296.kicad_pcb
-   kicad-cli pcb export step --grid-origin --include-pads --force -o step/pcb.step kicad/IMX296.kicad_pcb
+   kicad-cli pcb export step --grid-origin --include-pads \
+     --include-soldermask --include-silkscreen --force \
+     -o step/pcb.step kicad/IMX296.kicad_pcb
    ```
 
 2. Open [PCB.FCStd](freecad/PCB.FCStd) in FreeCAD and activate its document.
    Run [RefreshPCB.FCMacro](freecad/RefreshPCB.FCMacro) via **Macro → Macros**.
    It imports `step/pcb.step` as one coloured shape and records
-   the source SHA-256. Inspect both sides for missing models and save.
+   the source SHA-256. The macro requires a flat mask and silkscreen above it
+   on each side. It checks that the board and component shells are closed.
+   Inspect both sides for missing models and save.
 3. Reopen each assembly and recompute. Check the holes, fasteners, rear
    clearance and optical stack. Export the five top-level links together
-   to the corresponding assembly STEP. After editing a mechanical part,
+   to the corresponding assembly STEP. Reopen each STEP and check the pad
+   openings and white markings on both sides. After editing a mechanical part,
    export its `Component` group to its individual STEP and update each
    affected assembly.
 4. From the package root, run `python3 -m unittest discover -s tests -p test_cad.py`.
-   This checks the board digest, local models and relative links. Inspect
-   regenerated STEP geometry separately.
+   This checks the board digest, local models and relative links. It compares
+   mask openings and silkscreen face counts on each side across all three
+   STEP exports. Inspect regenerated geometry separately.
 
 Offline checks with KiCad 10.0.9 and FreeCAD 26.3 verified schematic
 parity, board re-export, link resolution after moving the files and
