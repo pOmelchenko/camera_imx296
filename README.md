@@ -23,9 +23,9 @@ sudo python3 install.py --port cam1
 The [KiCad project](cad/kicad/IMX296.kicad_pro) supplies one populated board to
 both FreeCAD assemblies. The [schematic](cad/kicad/IMX296.kicad_sch) covers the
 camera connector and the published trigger and strobe circuits.
-The [board STEP](cad/step/pcb.step) and both assembly exports include the
-front and back solder masks. Enable surface import and face colours in your
-STEP viewer.
+The [board STEP](cad/step/pcb.step) and both assembly exports show the green
+solder mask and white silkscreen on both sides. Enable surfaces and face
+colours in your STEP viewer to see both layers.
 
 | Configuration | FreeCAD | Standalone STEP |
 | --- | --- | --- |
