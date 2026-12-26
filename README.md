@@ -18,6 +18,21 @@ sudo python3 install.py --port cam1
 
 [InnoMaker & Sony · PDF, STEP, SHA-256](docs/vendor/README.md)
 
+## CAD
+
+The [KiCad project](cad/kicad/IMX296.kicad_pro) supplies one populated board to
+both FreeCAD assemblies. The [schematic](cad/kicad/IMX296.kicad_sch) covers the
+camera connector and the published trigger and strobe circuits.
+
+| Configuration | FreeCAD | Standalone STEP |
+| --- | --- | --- |
+| M12 with 2.8 mm lens | [Assembly](cad/freecad/IMX296_M12.FCStd) | [M12](cad/step/IMX296_M12.step) |
+| CS with removable cap | [Assembly](cad/freecad/IMX296_CS.FCStd) | [CS](cad/step/IMX296_CS.step) |
+
+These are unofficial layout models. See the [CAD notes](cad/README.md)
+for source drawings, estimates, clearances and instructions to update both
+assemblies after editing the [PCB](cad/kicad/IMX296.kicad_pcb).
+
 ## Qualification issues
 
 - Alternate ports · [#4](https://github.com/pOmelchenko/camera_imx296/issues/4)

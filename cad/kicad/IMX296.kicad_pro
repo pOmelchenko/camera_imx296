@@ -1,0 +1,28 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_copper_edge_clearance": 0.2
+      }
+    }
+  },
+  "meta": {
+    "filename": "IMX296.kicad_pro",
+    "version": 1
+  },
+  "boards": [],
+  "sheets": [
+    [
+      "44032e6f-a644-573a-be7d-58cc897e8a7e",
+      ""
+    ]
+  ],
+  "libraries": {
+    "pinned_footprint_libs": [
+      "InnoMaker"
+    ],
+    "pinned_symbol_libs": [
+      "InnoMaker"
+    ]
+  }
+}
